@@ -1,29 +1,26 @@
-CC			:= clang
-CFLAGS		:= -target x86_64-unknown-windows -ffreestanding -fshort-wchar -mno-red-zone -nostdlib
-LD			:= lld-link
-LDFLAGS		:= -subsystem:efi_application -entry:efiMain
+CC        := clang
 
-BUILD_DIR 	:= build
-ISO_DIR		:= $(BUILD_DIR)/iso
+BUILD_DIR := build
+ISO_DIR   := $(BUILD_DIR)/iso
 
-EFI_BIN		:= $(BUILD_DIR)/BOOTX64.EFI
-FAT_IMG		:= $(BUILD_DIR)/Syenite.img
+EFI_BIN  := $(BUILD_DIR)/BOOTX64.EFI
+FAT_IMG  := $(BUILD_DIR)/Syenite.img
+OS_IMAGE ?= $(BUILD_DIR)/Syenite.iso
 
-OS_IMAGE	?= $(ISO_DIR)/Syenite.iso
+OBJS :=
 
 include boot/module.mk
+
+DEPS := $(OBJS:.o=.d)
 
 .PHONY: all clean run qemu
 
 all: $(OS_IMAGE)
 
-$(BUILD_DIR)/%.o: boot/%.c | $(BUILD_DIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
+$(EFI_BIN): $(OBJS) | $(BUILD_DIR)
+	$(BOOT_LD) $(BOOT_LDFLAGS) $(OBJS) -out:$@
 
-$(EFI_BIN): $(BOOT_OBJS)
-	$(LD) $(LDFLAGS) $(BOOT_OBJS) -out:$@
-
-$(FAT_IMG): $(EFI_BIN)
+$(FAT_IMG): $(EFI_BIN) | $(BUILD_DIR)
 	dd if=/dev/zero of=$@ bs=1M count=64
 	mformat -i $@ -F ::
 	mmd -i $@ ::/EFI
@@ -37,15 +34,16 @@ $(OS_IMAGE): $(FAT_IMG) | $(ISO_DIR)
 $(BUILD_DIR) $(ISO_DIR):
 	mkdir -p $@
 
-clean: 
+clean:
 	rm -rf $(BUILD_DIR)
 
 run: qemu
 
 qemu: $(OS_IMAGE)
 	qemu-system-x86_64 \
-		-m 2048 \
-		-smp 4 \
+		-drive file=$(OS_IMAGE),format=raw,media=cdrom \
 		-bios /usr/share/edk2/ovmf/OVMF_CODE.fd \
-		-cdrom $(OS_IMAGE)
+		-smp 4 \
+		-m 2G \
 
+-include $(DEPS)
