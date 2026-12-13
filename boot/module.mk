@@ -6,8 +6,6 @@ BOOT_LDFLAGS := -subsystem:efi_application -entry:efiMain
 BOOT_SRCS := $(wildcard $(MODULE)/*.c)
 BOOT_OBJS := $(patsubst $(MODULE)/%.c,$(BUILD_DIR)/$(MODULE)/%.o,$(BOOT_SRCS))
 
-OBJS += $(BOOT_OBJS)
-
 $(BUILD_DIR)/$(MODULE)/%.o: $(MODULE)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(BOOT_CFLAGS) -c -o $@ $<

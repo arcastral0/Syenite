@@ -1,28 +1,29 @@
-CC        := clang
+CC         := clang
 
-BUILD_DIR := build
+BUILD_DIR  := build
 
-BOOT 	  := $(BUILD_DIR)/BOOTX64.EFI
+BOOT 	   := $(BUILD_DIR)/BOOTX64.EFI
+KERNEL	   := $(BUILD_DIR)/kernel.elf
+OS_IMAGE   ?= $(BUILD_DIR)/Syenite.img
 
-OS_IMAGE  ?= $(BUILD_DIR)/Syenite.img
-
-SIZE_MIB  := 64MiB
-ESP_START := 1MiB
-
-OBJS :=
+SIZE_MIB   := 64MiB
+ESP_START  := 1MiB
+ESP_OFFSET := 1048576 
 
 include boot/module.mk
-
-DEPS := $(OBJS:.o=.d)
+include kernel/module.mk
 
 .PHONY: all clean run qemu
 
 all: $(OS_IMAGE)
 
-$(BOOT): $(OBJS) | $(BUILD_DIR)
-	$(BOOT_LD) $(BOOT_LDFLAGS) $(OBJS) -out:$@
+$(BOOT): $(BOOT_OBJS) | $(BUILD_DIR)
+	$(BOOT_LD) $(BOOT_LDFLAGS) $(BOOT_OBJS) -out:$@
 
-$(OS_IMAGE): $(BOOT) | $(BUILD_DIR)
+$(KERNEL): $(KERNEL_OBJS) | $(BUILD_DIR)
+	$(CC) $(KERNEL_LDFLAGS) -o $@ $(KERNEL_CSRCS) $(KERNEL_ASRCS)  
+
+$(OS_IMAGE): $(BOOT) $(KERNEL) | $(BUILD_DIR)
 	dd if=/dev/zero of=$@ bs=1M count=$(SIZE_MIB)
 
 	parted -s $@ mklabel gpt
@@ -34,7 +35,8 @@ $(OS_IMAGE): $(BOOT) | $(BUILD_DIR)
 	mmd -i $@@@1M ::/EFI 
 	mmd -i $@@@1M ::/EFI/BOOT
 	mcopy -i $@@@1M $(BOOT) ::/EFI/BOOT/BOOTX64.EFI
-	
+	mcopy -i $@@@$(ESP_OFFSET) $(KERNEL) ::/
+
 clean:
 	rm -rf $(BUILD_DIR)
 
