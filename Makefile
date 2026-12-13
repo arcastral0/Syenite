@@ -26,7 +26,7 @@ $(OS_IMAGE): $(BOOT) | $(BUILD_DIR)
 	dd if=/dev/zero of=$@ bs=1M count=$(SIZE_MIB)
 
 	parted -s $@ mklabel gpt
-	parted -a optimal $@ mkpart ESP fat32 1MiB 100%
+	parted -a optimal $@ mkpart ESP fat32 $(ESP_START) 100%
 	parted -s $@ set 1 esp on
 
 	mformat -i $@@@1M -F ::
