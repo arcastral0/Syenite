@@ -26,6 +26,8 @@ EfiStatus efiMain(EfiHandle ImageHandle, EfiSystemTable *SystemTable) {
   EfiStatus Status;
   EfiSystemTable *ST = SystemTable;
 
+  Status = ST->ConOut->ClearScreen(ST->ConOut);
+
   Status = ST->ConOut->OutputString(ST->ConOut, u"Syenite Bootloader\r\n");
 
   while (1) {
