@@ -23,5 +23,5 @@
 #pragma once
 
 #include "efi_defs.h"
-#include "efi_con.h"
+#include "protocols/efi_con.h"
 #include "efi_types.h"

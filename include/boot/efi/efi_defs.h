@@ -23,7 +23,7 @@
 #pragma once
 
 #include "efi.h"
-#include "efi_con.h"
+#include "protocols/efi_con.h"
 #include "efi_types.h"
 #include <stddef.h>
 #include <stdint.h>
