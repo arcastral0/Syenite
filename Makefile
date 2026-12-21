@@ -48,5 +48,6 @@ qemu: $(OS_IMAGE)
 		-drive format=raw,file=$(OS_IMAGE) \
 		-smp 4 \
 		-m 2G \
+		-no-reboot -no-shutdown 
 
 -include $(DEPS)
