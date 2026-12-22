@@ -57,26 +57,25 @@ typedef EfiStatus(EFI_API *EfiTextTestString)(EfiSimpleTextOutputProtocol *This,
                                               uint16_t *String);
 
 typedef EfiStatus(EFI_API *EfiTextQueryMode)(EfiSimpleTextOutputProtocol *This,
-                                             size_t ModeNumber,
-                                             size_t *Columns,
+                                             size_t ModeNumber, size_t *Columns,
                                              size_t *Rows);
 
 typedef EfiStatus(EFI_API *EfiTextSetMode)(EfiSimpleTextOutputProtocol *This,
                                            size_t ModeNumber);
 
-typedef EfiStatus(EFI_API *EfiTextSetAttribute)(EfiSimpleTextOutputProtocol *This,
-                                                size_t Attribute);
+typedef EfiStatus(EFI_API *EfiTextSetAttribute)(
+    EfiSimpleTextOutputProtocol *This, size_t Attribute);
 
-typedef EfiStatus(EFI_API *EfiTextClearScreen)(EfiSimpleTextOutputProtocol *This);
+typedef EfiStatus(EFI_API *EfiTextClearScreen)(
+    EfiSimpleTextOutputProtocol *This);
 
 struct EfiSimpleTextOutputProtocol {
   EfiTextReset Reset;
   EfiTextString OutputString;
-  EfiTextTestString TestString;  
-  EfiTextQueryMode QueryMode; 
-  EfiTextSetMode SetMode; 
-  EfiTextSetAttribute SetAttribute; 
+  EfiTextTestString TestString;
+  EfiTextQueryMode QueryMode;
+  EfiTextSetMode SetMode;
+  EfiTextSetAttribute SetAttribute;
   EfiTextClearScreen ClearScreen;
   // ...
 };
-

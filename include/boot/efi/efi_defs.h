@@ -23,8 +23,8 @@
 #pragma once
 
 #include "efi.h"
-#include "protocols/efi_con.h"
 #include "efi_types.h"
+#include "protocols/efi_con.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -46,4 +46,3 @@ typedef struct {
   EfiSimpleTextOutputProtocol *ConOut;
   // ...
 } EfiSystemTable;
-
