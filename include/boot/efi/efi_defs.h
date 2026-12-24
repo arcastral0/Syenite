@@ -84,7 +84,6 @@ typedef EfiStatus(EFI_API *EfiOpenProtocol)(EfiHandle Handle, EfiGuid *Protocol,
                                             EfiHandle AgentHandle,
                                             EfiHandle ControllerHandle,
                                             uint32_t Attributes);
-
 struct EfiBootServices {
   EfiTableHeader Hdr;
   void *RaiseTPL;
