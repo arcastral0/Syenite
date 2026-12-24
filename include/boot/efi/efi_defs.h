@@ -25,18 +25,114 @@
 #include "efi.h"
 #include "efi_types.h"
 #include "protocols/efi_con.h"
+#include "protocols/efi_dev.h"
+#include "protocols/efi_fs.h"
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct {
+typedef struct EfiTableHeader EfiTableHeader;
+typedef struct EfiBootServices EfiBootServices;
+typedef struct EfiSystemTable EfiSystemTable;
+
+struct EfiTableHeader {
   uint64_t Signature;
   uint32_t Revision;
   uint32_t HeaderSize;
   uint32_t CRC32;
   uint32_t Reserved;
-} EfiTableHeader;
+};
 
-typedef struct {
+typedef EfiStatus(EFI_API *EfiAllocatePages)(uint32_t *Type,
+                                             uint32_t MemoryType, size_t Pages,
+                                             EfiPhysicalAddress *Memory);
+
+typedef EfiStatus(EFI_API *EfiFreePages)(EfiPhysicalAddress Memory,
+                                         size_t Pages);
+
+typedef EfiStatus(EFI_API *EfiGetMemoryMap)(size_t *MemoryMapSize,
+                                            EfiMemoryDescriptor *MemoryMap,
+                                            size_t *MapKey,
+                                            size_t DescriptorSize,
+                                            uint32_t DescriptorVersion);
+
+typedef EfiStatus(EFI_API *EfiAllocatePool)(uint32_t PoolType, size_t Size,
+                                            void **Buffer);
+
+typedef EfiStatus(EFI_API *EfiFreePool)(void *Buffer);
+
+typedef EfiStatus(EFI_API *EfiLocateHandle)(uint32_t SearchType,
+                                            EfiGuid *Protocol, void *SearchKey,
+                                            size_t *BufferSize,
+                                            EfiHandle *Buffer);
+
+typedef EfiStatus(EFI_API *EfiLocateDevicePath)(
+    EfiGuid *Protocol, EfiDevicePathProtocol **DevicePath, void **Interface);
+
+typedef EfiStatus(EFI_API *EfiImageLoad)(bool BootPolicy,
+                                         EfiHandle ParentImageHandle,
+                                         EfiDevicePathProtocol *DevicePath,
+                                         void *SourceBuffer, size_t SourceSize,
+                                         EfiHandle *ImageHandle);
+
+typedef EfiStatus(EFI_API *EfiImageUnload)(EfiHandle ImageHandle);
+
+typedef EfiStatus(EFI_API *EfiExitBootServices)(EfiHandle ImageHandle,
+                                                size_t MapKey);
+
+typedef EfiStatus(EFI_API *EfiOpenProtocol)(EfiHandle Handle, EfiGuid *Protocol,
+                                            void **Interface,
+                                            EfiHandle AgentHandle,
+                                            EfiHandle ControllerHandle,
+                                            uint32_t Attributes);
+
+struct EfiBootServices {
+  EfiTableHeader Hdr;
+  void *RaiseTPL;
+  void *RestoreTPL;
+
+  EfiAllocatePages AllocatePages;
+  EfiFreePages FreePages;
+  EfiGetMemoryMap GetMemoryMap;
+  EfiAllocatePool AllocatePool;
+  EfiFreePool FreePool;
+
+  void *CreateEvent;
+  void *SetTimer;
+  void *WaitForEvent;
+  void *SignalEvent;
+  void *CloseEvent;
+  void *CheckEvent;
+
+  void *InstallProtocolInterface;
+  void *ReinstallProtocolInterface;
+  void *UninstallProtocolInterface;
+  void *HandleProtocol;
+  void *Reserved;
+
+  void *RegisterProtocolNotify;
+  EfiLocateHandle LocateHandle;
+  EfiLocateDevicePath LocateDevicePath;
+  void *InstallConfigurationTable;
+
+  EfiImageLoad LoadImage;
+  void *StartImage;
+  void *Exit;
+  EfiImageUnload UnloadImage;
+  EfiExitBootServices ExitBootServices;
+
+  void *GetNextMonotonicCount;
+  void *Stall;
+  void *SetWatchdogTimer;
+
+  void *ConnectController;
+  void *DisconnectController;
+
+  EfiFileProtocol OpenProtocol;
+  EfiFileProtocol CloseProtocol;
+  // ...
+};
+
+struct EfiSystemTable {
   EfiTableHeader Hdr;
   uint16_t *FirmwareVendor;
   uint32_t FirmwareRevision;
@@ -44,5 +140,9 @@ typedef struct {
   EfiSimpleTextInputProtocol *ConIn;
   EfiHandle ConsoleOutHandle;
   EfiSimpleTextOutputProtocol *ConOut;
+  void *StandardErrorHandle;
+  void *StdErr;
+  void *RuntimeServices;
+  EfiBootServices *BootServices;
   // ...
-} EfiSystemTable;
+};
