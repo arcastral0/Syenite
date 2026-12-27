@@ -20,7 +20,8 @@
  * SOFTWARE.
  */
 
-void *memset(void* dest, int ch, size_t count) {
+void *memset(void* dest, int ch, size_t count) 
+{
     unsigned char *p = dest;
     for (size_t i = 0; i < count; i++) {
         p[i] = (unsigned char) ch;
@@ -28,7 +29,8 @@ void *memset(void* dest, int ch, size_t count) {
     return dest;
 }
 
-void *memcpy(void* restrict dest, const void* restrict src, size_t count) {
+void *memcpy(void* restrict dest, const void* restrict src, size_t count)
+{
     unsigned char *d = (unsigned char *) dest;
     const char *s = (const char *) src;
     for (size_t i = 0; i < count; i++) {
@@ -37,7 +39,8 @@ void *memcpy(void* restrict dest, const void* restrict src, size_t count) {
     return dest;
 }
 
-int memcmp(const void *s1, const void *s2, size_t count) {
+int memcmp(const void *s1, const void *s2, size_t count) 
+{
     const unsigned char *p1 = s1, *p2 = s2;
     for (size_t i = 0; i < count; i++) {
         if (p1[i] != p2[i]) {
@@ -47,7 +50,8 @@ int memcmp(const void *s1, const void *s2, size_t count) {
     return 0;
 }
 
-void *memmove(void *dest, const void* src, size_t count) {
+void *memmove(void *dest, const void* src, size_t count) 
+{
     char *d = (char *) dest;
     const char *s = (const char *) src;
     if (d < s) {
@@ -62,13 +66,15 @@ void *memmove(void *dest, const void* src, size_t count) {
     return dest;
 }
 
-size_t strlen(const char* str) {
+size_t strlen(const char* str) 
+{
     size_t len = 0;
     while (str[len]) len++;
     return len;
 }
 
-int strcmp(const char* s1, const char* s2) {
+int strcmp(const char* s1, const char* s2) 
+{
     while (*s1 != 0 && *s1 == *s2) {
         s1++;
         s2++;
