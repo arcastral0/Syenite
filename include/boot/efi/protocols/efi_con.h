@@ -35,30 +35,30 @@ typedef struct {
     uint16_t unicode_char;
 } efi_input_key;
 
-typedef efi_status(EFI_API *efi_input_reset)(efi_simple_text_input_protocol *self, bool extended_verification);
+typedef efi_status(EFI_API *efi_input_reset)(efi_simple_text_input_protocol *this, bool extended_verification);
 
-typedef efi_status(EFI_API *efi_input_read_key)(efi_simple_text_input_protocol *self, efi_input_key *key);
+typedef efi_status(EFI_API *efi_input_read_key)(efi_simple_text_input_protocol *this, efi_input_key *key);
 
 struct efi_simple_text_input_protocol {
-    efi_input_key reset;
-    efi_input_key read_key_stroke;
+    efi_input_reset reset;
+    efi_input_read_key read_key_stroke;
     efi_event wait_for_key;
 };
 
-typedef efi_status(EFI_API *efi_text_reset)(efi_simple_text_output_protocol *self, bool extended_verification);
+typedef efi_status(EFI_API *efi_text_reset)(efi_simple_text_output_protocol *this, bool extended_verification);
 
-typedef efi_status(EFI_API *efi_text_string)(efi_simple_text_output_protocol *self, uint16_t *string);
+typedef efi_status(EFI_API *efi_text_string)(efi_simple_text_output_protocol *this, uint16_t *string);
 
-typedef efi_status(EFI_API *efi_text_test_string)(efi_simple_text_output_protocol *self, uint16_t *string);
+typedef efi_status(EFI_API *efi_text_test_string)(efi_simple_text_output_protocol *this, uint16_t *string);
 
-typedef efi_status(EFI_API *efi_text_query_mode)(efi_simple_text_output_protocol *self, size_t mode_number,
+typedef efi_status(EFI_API *efi_text_query_mode)(efi_simple_text_output_protocol *this, size_t mode_number,
                                                      size_t *columns, size_t *rows);
 
-typedef efi_status(EFI_API *efi_text_set_mode)(efi_simple_text_output_protocol *self, size_t mode_number);
+typedef efi_status(EFI_API *efi_text_set_mode)(efi_simple_text_output_protocol *this, size_t mode_number);
 
-typedef efi_status(EFI_API *efi_text_set_attribute)(efi_simple_text_output_protocol *self, size_t attribute);
+typedef efi_status(EFI_API *efi_text_set_attribute)(efi_simple_text_output_protocol *this, size_t attribute);
 
-typedef efi_status(EFI_API *efi_text_clear_screen)(efi_simple_text_output_protocol *self);
+typedef efi_status(EFI_API *efi_text_clear_screen)(efi_simple_text_output_protocol *this);
 
 struct efi_simple_text_output_protocol {
     efi_text_reset reset;

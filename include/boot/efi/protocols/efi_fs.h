@@ -38,6 +38,7 @@ typedef efi_status(EFI_API *efi_file_close)(efi_file_protocol *this);
 typedef efi_status(EFI_API *efi_file_delete)(efi_file_protocol *this);
 
 typedef efi_status(EFI_API *efi_file_read)(efi_file_protocol *this, size_t *buffer_size, void *buffer);
+
 struct efi_file_protocol {
     uint64_t revision;
     efi_file_open open;
