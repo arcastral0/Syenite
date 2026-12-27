@@ -27,55 +27,46 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct EfiSimpleTextInputProtocol EfiSimpleTextInputProtocol;
-typedef struct EfiSimpleTextOutputProtocol EfiSimpleTextOutputProtocol;
+typedef struct efi_simple_text_input_protocol efi_simple_text_input_protocol;
+typedef struct efi_simple_text_output_protocol efi_simple_text_output_protocol;
 
 typedef struct {
-  uint16_t ScanCode;
-  uint16_t UnicodeChar;
-} EfiInputKey;
+    uint16_t scan_code;
+    uint16_t unicode_char;
+} efi_input_key;
 
-typedef EfiStatus(EFI_API *EfiInputReset)(EfiSimpleTextInputProtocol *This,
-                                          bool ExtendedVerification);
+typedef efi_status(EFI_API *efi_input_reset)(efi_simple_text_input_protocol *self, bool extended_verification);
 
-typedef EfiStatus(EFI_API *EfiInputReadKey)(EfiSimpleTextInputProtocol *This,
-                                            EfiInputKey *Key);
+typedef efi_status(EFI_API *efi_input_read_key)(efi_simple_text_input_protocol *self, efi_input_key *key);
 
-struct EfiSimpleTextInputProtocol {
-  EfiInputReset Reset;
-  EfiInputReadKey ReadKeyStroke;
-  EfiEvent WaitForKey;
+struct efi_simple_text_input_protocol {
+    efi_input_key reset;
+    efi_input_key read_key_stroke;
+    efi_event wait_for_key;
 };
 
-typedef EfiStatus(EFI_API *EfiTextReset)(EfiSimpleTextOutputProtocol *This,
-                                         bool ExtendedVerification);
+typedef efi_status(EFI_API *efi_text_reset)(efi_simple_text_output_protocol *self, bool extended_verification);
 
-typedef EfiStatus(EFI_API *EfiTextString)(EfiSimpleTextOutputProtocol *This,
-                                          uint16_t *String);
+typedef efi_status(EFI_API *efi_text_string)(efi_simple_text_output_protocol *self, uint16_t *string);
 
-typedef EfiStatus(EFI_API *EfiTextTestString)(EfiSimpleTextOutputProtocol *This,
-                                              uint16_t *String);
+typedef efi_status(EFI_API *efi_text_test_string)(efi_simple_text_output_protocol *self, uint16_t *string);
 
-typedef EfiStatus(EFI_API *EfiTextQueryMode)(EfiSimpleTextOutputProtocol *This,
-                                             size_t ModeNumber, size_t *Columns,
-                                             size_t *Rows);
+typedef efi_status(EFI_API *efi_text_query_mode)(efi_simple_text_output_protocol *self, size_t mode_number,
+                                                     size_t *columns, size_t *rows);
 
-typedef EfiStatus(EFI_API *EfiTextSetMode)(EfiSimpleTextOutputProtocol *This,
-                                           size_t ModeNumber);
+typedef efi_status(EFI_API *efi_text_set_mode)(efi_simple_text_output_protocol *self, size_t mode_number);
 
-typedef EfiStatus(EFI_API *EfiTextSetAttribute)(
-    EfiSimpleTextOutputProtocol *This, size_t Attribute);
+typedef efi_status(EFI_API *efi_text_set_attribute)(efi_simple_text_output_protocol *self, size_t attribute);
 
-typedef EfiStatus(EFI_API *EfiTextClearScreen)(
-    EfiSimpleTextOutputProtocol *This);
+typedef efi_status(EFI_API *efi_text_clear_screen)(efi_simple_text_output_protocol *self);
 
-struct EfiSimpleTextOutputProtocol {
-  EfiTextReset Reset;
-  EfiTextString OutputString;
-  EfiTextTestString TestString;
-  EfiTextQueryMode QueryMode;
-  EfiTextSetMode SetMode;
-  EfiTextSetAttribute SetAttribute;
-  EfiTextClearScreen ClearScreen;
-  // ...
+struct efi_simple_text_output_protocol {
+    efi_text_reset reset;
+    efi_text_string output_string;
+    efi_text_test_string test_string;
+    efi_text_query_mode query_mode;
+    efi_text_set_mode set_mode;
+    efi_text_set_attribute set_attribute;
+    efi_text_clear_screen clear_screen;
+    // ...
 };

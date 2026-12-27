@@ -27,28 +27,28 @@
 
 #define EFI_API __attribute__((ms_abi))
 
-typedef uint64_t EfiStatus;
-typedef void *EfiHandle;
-typedef void *EfiEvent;
+typedef uint64_t efi_status;
+typedef void *efi_handle;
+typedef void *efi_event;
 
-typedef struct EfiGuid EfiGuid;
+typedef struct efi_guid efi_guid;
 
-struct EfiGuid {
-  uint32_t Data1;
-  uint16_t Data2;
-  uint16_t Data3;
-  uint8_t Data4[8];
+struct efi_guid {
+    uint32_t data1;
+    uint16_t data2;
+    uint16_t data3;
+    uint8_t data4[8];
 };
 
-typedef uint64_t EfiPhysicalAddress;
-typedef uint64_t EfiVirtualAddress;
+typedef uint64_t efi_physical_address;
+typedef uint64_t efi_virtual_address;
 
-typedef struct EfiMemoryDescriptor EfiMemoryDescriptor;
+typedef struct efi_memory_descriptor efi_memory_descriptor;
 
-struct EfiMemoryDescriptor {
-  uint32_t Type;
-  EfiPhysicalAddress PhysicalStart;
-  EfiVirtualAddress VirtualStart;
-  uint64_t NumPages;
-  uint64_t Attribute;
+struct efi_memory_descriptor {
+    uint32_t type;
+    efi_physical_address physical_start;
+    efi_virtual_address virtual_start;
+    uint64_t num_pages;
+    uint64_t attribute;
 };

@@ -22,17 +22,18 @@
 
 #include "../include/boot/efi/efi.h"
 
-EfiStatus efiMain(EfiHandle ImageHandle, EfiSystemTable *SystemTable) {
-  EfiStatus Status;
-  EfiSystemTable *ST = SystemTable;
+efi_status efi_main(efi_handle image_handle, efi_system_table *system_table)
+{
+    efi_status status;
+    efi_system_table *st = system_table;
 
-  Status = ST->ConOut->ClearScreen(ST->ConOut);
+    status = st->con_out->clear_screen(st->con_out);
 
-  Status = ST->ConOut->OutputString(ST->ConOut, u"Syenite Bootloader\r\n");
+    status = st->con_out->output_string(st->con_out, u"Syenite Bootloader\r\n");
 
-  while (1) {
-    __asm__("hlt");
-  }
+    while (1) {
+        __asm__("hlt");
+    }
 
-  return Status;
+    return status;
 }

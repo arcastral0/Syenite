@@ -29,15 +29,15 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct EfiLoadedImageProtocol EfiLoadedImageProtocol;
+typedef struct efi_loaded_image_protocol efi_loaded_image_protocol;
 
-struct EfiLoadedImageProtocol {
-  uint32_t Revision;
-  EfiHandle ParentHandle;
-  EfiSystemTable *SystemTable;
-  EfiHandle DeviceHandle;
-  struct EfiDevicePathProtocol *FilePath;
-  void *Reserved;
-  uint32_t LoadOptionsSize;
-  void *LoadOptions;
+struct efi_loaded_image_protocol {
+    uint32_t revision;
+    efi_handle parent_handle;
+    efi_system_table *system_table;
+    efi_handle device_handle;
+    struct efi_device_path_protocol *file_path;
+    void *reserved;
+    uint32_t load_options_size;
+    void *load_options;
 };

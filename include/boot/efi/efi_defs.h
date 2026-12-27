@@ -30,118 +30,104 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct EfiTableHeader EfiTableHeader;
-typedef struct EfiBootServices EfiBootServices;
-typedef struct EfiSystemTable EfiSystemTable;
+typedef struct efi_table_header efi_table_header;
+typedef struct efi_boot_services efi_boot_services;
+typedef struct efi_system_table efi_system_table;
 
-struct EfiTableHeader {
-  uint64_t Signature;
-  uint32_t Revision;
-  uint32_t HeaderSize;
-  uint32_t CRC32;
-  uint32_t Reserved;
+struct efi_table_header {
+    uint64_t signature;
+    uint32_t revision;
+    uint32_t header_size;
+    uint32_t cr_c32;
+    uint32_t reserved;
 };
 
-typedef EfiStatus(EFI_API *EfiAllocatePages)(uint32_t *Type,
-                                             uint32_t MemoryType, size_t Pages,
-                                             EfiPhysicalAddress *Memory);
+typedef efi_status(EFI_API *efi_allocate_pages)(uint32_t *type, uint32_t memory_type, size_t pages,
+                                               efi_physical_address *memory);
 
-typedef EfiStatus(EFI_API *EfiFreePages)(EfiPhysicalAddress Memory,
-                                         size_t Pages);
+typedef efi_status(EFI_API *efi_free_pages)(efi_physical_address memory, size_t pages);
 
-typedef EfiStatus(EFI_API *EfiGetMemoryMap)(size_t *MemoryMapSize,
-                                            EfiMemoryDescriptor *MemoryMap,
-                                            size_t *MapKey,
-                                            size_t DescriptorSize,
-                                            uint32_t DescriptorVersion);
+typedef efi_status(EFI_API *efi_get_memory_map)(size_t *memory_map_size, efi_memory_descriptor *memory_map, size_t *map_key,
+                                               size_t descriptor_size, uint32_t descriptor_version);
 
-typedef EfiStatus(EFI_API *EfiAllocatePool)(uint32_t PoolType, size_t Size,
-                                            void **Buffer);
+typedef efi_status(EFI_API *efi_allocate_pool)(uint32_t pool_type, size_t size, void **buffer);
 
-typedef EfiStatus(EFI_API *EfiFreePool)(void *Buffer);
+typedef efi_status(EFI_API *efi_free_pool)(void *buffer);
 
-typedef EfiStatus(EFI_API *EfiLocateHandle)(uint32_t SearchType,
-                                            EfiGuid *Protocol, void *SearchKey,
-                                            size_t *BufferSize,
-                                            EfiHandle *Buffer);
+typedef efi_status(EFI_API *efi_locate_handle)(uint32_t search_type, efi_guid *protocol, void *search_key,
+                                              size_t *buffer_size, efi_handle *buffer);
 
-typedef EfiStatus(EFI_API *EfiLocateDevicePath)(
-    EfiGuid *Protocol, EfiDevicePathProtocol **DevicePath, void **Interface);
+typedef efi_status(EFI_API *efi_locate_device_path)(efi_guid *protocol, efi_device_path_protocol **device_path,
+                                                   void **interface);
 
-typedef EfiStatus(EFI_API *EfiImageLoad)(bool BootPolicy,
-                                         EfiHandle ParentImageHandle,
-                                         EfiDevicePathProtocol *DevicePath,
-                                         void *SourceBuffer, size_t SourceSize,
-                                         EfiHandle *ImageHandle);
+typedef efi_status(EFI_API *efi_image_load)(bool boot_policy, efi_handle parent_image_handle,
+                                           efi_device_path_protocol *device_path, void *source_buffer, size_t source_size,
+                                           efi_handle *image_handle);
 
-typedef EfiStatus(EFI_API *EfiImageUnload)(EfiHandle ImageHandle);
+typedef efi_status(EFI_API *efi_image_unload)(efi_handle image_handle);
 
-typedef EfiStatus(EFI_API *EfiExitBootServices)(EfiHandle ImageHandle,
-                                                size_t MapKey);
+typedef efi_status(EFI_API *efi_exit_boot_services)(efi_handle image_handle, size_t map_key);
 
-typedef EfiStatus(EFI_API *EfiOpenProtocol)(EfiHandle Handle, EfiGuid *Protocol,
-                                            void **Interface,
-                                            EfiHandle AgentHandle,
-                                            EfiHandle ControllerHandle,
-                                            uint32_t Attributes);
-struct EfiBootServices {
-  EfiTableHeader Hdr;
-  void *RaiseTPL;
-  void *RestoreTPL;
+typedef efi_status(EFI_API *efi_open_protocol)(efi_handle handle, efi_guid *protocol, void **interface,
+                                              efi_handle agent_handle, efi_handle controller_handle, uint32_t attributes);
+struct efi_boot_services {
+    efi_table_header hdr;
+    void *raise_tpl;
+    void *restore_tpl;
 
-  EfiAllocatePages AllocatePages;
-  EfiFreePages FreePages;
-  EfiGetMemoryMap GetMemoryMap;
-  EfiAllocatePool AllocatePool;
-  EfiFreePool FreePool;
+    efi_allocate_pages allocate_pages;
+    efi_free_pages free_pages;
+    efi_get_memory_map get_memory_map;
+    efi_allocate_pool allocate_pool;
+    efi_free_pool free_pool;
 
-  void *CreateEvent;
-  void *SetTimer;
-  void *WaitForEvent;
-  void *SignalEvent;
-  void *CloseEvent;
-  void *CheckEvent;
+    void *create_event;
+    void *set_timer;
+    void *wait_for_event;
+    void *signal_event;
+    void *close_event;
+    void *check_event;
 
-  void *InstallProtocolInterface;
-  void *ReinstallProtocolInterface;
-  void *UninstallProtocolInterface;
-  void *HandleProtocol;
-  void *Reserved;
+    void *install_protocol_interface;
+    void *reinstall_protocol_interface;
+    void *uninstall_protocol_interface;
+    void *handle_protocol;
+    void *reserved;
 
-  void *RegisterProtocolNotify;
-  EfiLocateHandle LocateHandle;
-  EfiLocateDevicePath LocateDevicePath;
-  void *InstallConfigurationTable;
+    void *register_protocol_notify;
+    efi_locate_handle locate_handle;
+    efi_locate_device_path locate_device_path;
+    void *install_configuration_table;
 
-  EfiImageLoad LoadImage;
-  void *StartImage;
-  void *Exit;
-  EfiImageUnload UnloadImage;
-  EfiExitBootServices ExitBootServices;
+    efi_image_load load_image;
+    void *start_image;
+    void *exit;
+    efi_image_unload unload_image;
+    efi_exit_boot_services exit_boot_services;
 
-  void *GetNextMonotonicCount;
-  void *Stall;
-  void *SetWatchdogTimer;
+    void *get_next_monotonic_count;
+    void *stall;
+    void *set_watchdog_timer;
 
-  void *ConnectController;
-  void *DisconnectController;
+    void *connect_controller;
+    void *disconnect_controller;
 
-  EfiFileProtocol OpenProtocol;
-  EfiFileProtocol CloseProtocol;
-  // ...
+    efi_file_protocol open_protocol;
+    efi_file_protocol close_protocol;
+    // ...
 };
 
-struct EfiSystemTable {
-  EfiTableHeader Hdr;
-  uint16_t *FirmwareVendor;
-  uint32_t FirmwareRevision;
-  EfiHandle ConsoleInHandle;
-  EfiSimpleTextInputProtocol *ConIn;
-  EfiHandle ConsoleOutHandle;
-  EfiSimpleTextOutputProtocol *ConOut;
-  void *StandardErrorHandle;
-  void *StdErr;
-  void *RuntimeServices;
-  EfiBootServices *BootServices;
-  // ...
+struct efi_system_table {
+    efi_table_header hdr;
+    uint16_t *firmware_vendor;
+    uint32_t firmware_revision;
+    efi_handle console_in_handle;
+    efi_simple_text_input_protocol *con_in;
+    efi_handle  console_out_handle;
+    efi_simple_text_output_protocol *con_out;
+    void *standard_error_handle;
+    void *std_err;
+    void *runtime_services;
+    efi_boot_services *boot_services;
+    // ...
 };

@@ -26,10 +26,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct EfiDevicePathProtocol EfiDevicePathProtocol;
+typedef struct efi_device_path_protocol efi_device_path_protocol;
 
-struct EfiDevicePathProtocol {
-  uint8_t Type;
-  uint8_t SubType;
-  uint8_t Length;
+struct efi_device_path_protocol {
+    uint8_t type;
+    uint8_t sub_type;
+    uint8_t length;
 };

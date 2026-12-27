@@ -27,33 +27,30 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct EfiFileProtocol EfiFileProtocol;
-typedef struct EfiSimpleFileSystemProtocol EfiSimpleFileSystemProtocol;
+typedef struct efi_file_protocol efi_file_protocol;
+typedef struct efi_simple_file_system_protocol efi_simple_file_system_protocol;
 
-typedef EfiStatus(EFI_API *EfiFileOpen)(EfiFileProtocol *This,
-                                        EfiFileProtocol **NewHandle,
-                                        uint16_t *FileName, uint64_t OpenMode,
-                                        uint64_t Attributes);
+typedef efi_status(EFI_API *efi_file_open)(efi_file_protocol *this, efi_file_protocol **new_handle, uint16_t *file_name,
+                                           uint64_t open_mode, uint64_t attributes);
 
-typedef EfiStatus(EFI_API *EfiFileClose)(EfiFileProtocol *This);
+typedef efi_status(EFI_API *efi_file_close)(efi_file_protocol *this);
 
-typedef EfiStatus(EFI_API *EfiFileDelete)(EfiFileProtocol *This);
+typedef efi_status(EFI_API *efi_file_delete)(efi_file_protocol *this);
 
-typedef EfiStatus(EFI_API *EfiFileRead)(EfiFileProtocol *This,
-                                        size_t *BufferSize, void *Buffer);
-struct EfiFileProtocol {
-  uint64_t Revision;
-  EfiFileOpen Open;
-  EfiFileClose Close;
-  EfiFileDelete Delete;
-  EfiFileRead Read;
-  // ...
+typedef efi_status(EFI_API *efi_file_read)(efi_file_protocol *this, size_t *buffer_size, void *buffer);
+struct efi_file_protocol {
+    uint64_t revision;
+    efi_file_open open;
+    efi_file_close close;
+    efi_file_delete delete;
+    efi_file_read read;
+    // ...
 };
 
-typedef EfiStatus(EFI_API *EfiSimpleFileSystemProtocolOpenVolume)(
-    EfiSimpleFileSystemProtocol *This, EfiFileProtocol **Root);
+typedef efi_status(EFI_API *efi_simple_file_system_protocol_open_volume)(efi_simple_file_system_protocol *this,
+                                                                         efi_file_protocol **root);
 
-struct EfiSimpleFileSystemProtocol {
-  uint64_t Revision;
-  EfiSimpleFileSystemProtocolOpenVolume OpenVolume;
+struct efi_simple_file_system_protocol {
+    uint64_t revision;
+    efi_simple_file_system_protocol_open_volume open_volume;
 };
